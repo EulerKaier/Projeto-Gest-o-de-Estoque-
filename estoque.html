@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Controle de Estoque</title>
+        <link rel="stylesheet" href="estoque.css">
+    </head>
+    <body>
+        <!-- MENU -->
+        <div id="opções" class="tela">
+            <h1>Controle de Estoque</h1>
+            <button id="ad">Adicionar Produto</button>
+            <button id="re">Remover Produto</button>
+            <button id="ve">Verificar Estoque</button>
+        </div>
+
+        <!-- ADICIONAR -->
+        <div id="adicionar" class="tela" style="display:none">
+            <h2>Adicionar Produto</h2>
+
+            <input id="nome" placeholder="Nome">
+
+            <select id="categoria">
+                <option value="">Todas</option>
+                <option value="basico">Básico</option>
+                <option value="padaria">Padaria</option>
+                <option value="acougue">Açougue</option>
+                <option value="condimentos">Condimentos</option>
+                <option value="limpeza">Limpeza</option>
+                <option value="pet">Pet</option>
+            </select>
+
+            <input type="number" id="quantidade" placeholder="Quantidade">
+            <input type="number" id="estoqueMinimo" placeholder="Estoque mínimo">
+            <input type="date" id="validade">
+
+            <input type="number" id="precoCompra" placeholder="Preço de compra">
+            <input type="number" id="precoVenda" placeholder="Preço de venda">
+
+            <button id="adicionarProduto">Salvar</button>
+            <button class="btnVoltar">Voltar</button>
+        </div>
+
+        <!-- REMOVER -->
+        <div id="remover" class="tela" style="display:none">
+            <h2>Remover Produto</h2>
+
+            <select id="categoria_remover">
+                <option value="">Todas</option>
+                <option value="basico">Básico</option>
+                <option value="padaria">Padaria</option>
+                <option value="acougue">Açougue</option>
+                <option value="condimentos">Condimentos</option>
+                <option value="limpeza">Limpeza</option>
+                <option value="pet">Pet</option>
+            </select>
+
+            <input id="nome_remover" placeholder="Digite o nome do produto">
+            <ul id="listaRemover"></ul>
+
+            <input type="number" id="quantidadeRemover" placeholder="Quantidade">
+
+            <button id="btnRemover">Remover Quantidade</button>
+            <button id="btnRemoverTudo">Remover Tudo</button>
+            <button class="btnVoltar">Voltar</button>
+        </div>
+
+
+    <!-- VERIFICAR -->
+        <div id="verificar" class="tela" style="display:none">
+            <h2>Verificar Estoque</h2>
+
+            <!-- LISTAR POR CATEGORIA -->
+            <div id="listarPSessao">
+                <select id="categoriaVerificar">
+                    <option value="">Todas</option>
+                    <option value="basico">Básico</option>
+                    <option value="padaria">Padaria</option>
+                    <option value="acougue">Açougue</option>
+                    <option value="condimentos">Condimentos</option>
+                    <option value="limpeza">Limpeza</option>
+                    <option value="pet">Pet</option>
+                </select>
+                
+            </div>
+
+            <ul id="listaProdutos"></ul>
+
+            <input id="nomePVerificar" placeholder="Digite o nome do produto">
+            <button id="btnVerificarProduto">Verificar Produto</button>
+            <button id="btnListarCategoria">Listar Produtos da Sessão</button>
+
+            <div id="verificarProduto" style="display:none">
+                <h3 id="if">Informações do Produto</h3>
+                <p id="pValidade"></p>
+                <p id="pQuantidade"></p>
+
+                <h3 id="al">Alertas</h3>
+                <ul id="listaAlertas"></ul>
+
+                <h3 id="de">Decisões</h3>
+                <ul id="listaDecisoes"></ul>
+            </div>
+
+            <button class="btnVoltar">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-left-square" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd" d="M15 2a1 1 0 0 0-1-1H2a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1zM0 2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm11.5 5.5a.5.5 0 0 1 0 1H5.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L5.707 7.5z"/>
+                </svg>
+            </button>
+        </div>
+        <script src="estoque.js"></script>
+    </body>
+</html>
